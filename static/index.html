@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloome - Premium Beauty & Perfume</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/config.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>✨ Bloome</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="#products" class="nav-link">Shop</a>
+                <a href="#cart" class="nav-link">Cart</a>
+                <button id="auth-btn" class="nav-link auth-btn">Login</button>
+            </div>
+            <div class="cart-badge" id="cart-badge">0</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Premium Perfume & Skincare</h2>
+            <p>Curated beauty products for the sophisticated you</p>
+            <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="featured">
+        <div class="container">
+            <h2>Featured Collection</h2>
+            <div id="featured-products" class="products-grid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div id="categories" class="category-grid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- All Products -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>All Products</h2>
+            <div class="filters">
+                <select id="category-filter" onchange="filterProducts()">
+                    <option value="">All Categories</option>
+                    <option value="Perfume">Perfume</option>
+                    <option value="Skin Care">Skin Care</option>
+                    <option value="Bundles">Bundles</option>
+                </select>
+            </div>
+            <div id="products-list" class="products-grid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cart-items">
+                <p>Your cart is empty</p>
+            </div>
+            <div class="cart-summary">
+                <p><strong>Total: £<span id="cart-total">0</span></strong></p>
+                <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuth()">&times;</span>
+            <h2>Create Account / Login</h2>
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Bloome Beauty. Premium perfume and skincare curated for you.</p>
+            <p>Email: info@bloome.com | Phone: +20 1000 000 000</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
